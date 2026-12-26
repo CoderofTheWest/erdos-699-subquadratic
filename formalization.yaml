@@ -1,0 +1,194 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #699: Global Unconditional Sub-Quadratic Counterexample Bound n^15 < 125^15 j^29"
+  description: >-
+    Erdős Problem #699 (Erdős and Szekeres, 1978) asks whether for every 1 ≤ i < j ≤ n / 2 there
+    exists a prime p ≥ i dividing gcd(C(n, i), C(n, j)). The full conjecture remains open and is
+    not claimed here. The classical Erdős–Szekeres bound (formalized in PALOMAR-2026-10-27-000020)
+    shows that every counterexample satisfies n ≤ j^2 (exponent 2), where Kummer's valuation bound
+    n^(i - π(i - 1)) < j^i hits exponent 2 precisely at the three critical indices i ∈ {4, 6, 8}
+    with π(i - 1) / i = 1/2. This standalone Lean 4.36.0 + Mathlib formalization proves
+    unconditionally, across all 1 ≤ i < j ≤ n / 2 with zero lower thresholds on i or j and no
+    unproved analytic inputs, that Erdős Problem #699 holds whenever 125^15 · j^29 ≤ n^15;
+    equivalently, every counterexample satisfies n^15 < 125^15 · j^29 (exponent 29/15 = 1.9333… < 2).
+    The proof resolves all four branches purely in Mathlib: (1) 30-wheel prime counting gives
+    n^5 < j^9 for all i ∉ {4, 6, 8} (and n^4 < j^7 for i ∉ {4, 6, 8, 9}); (2) smooth-part
+    allocation (s_S ∣ (i - 1)!) and Kummer shift-gap factorization yield a master congruence and
+    quadratic parameterization; (3) exact discriminant analysis plus Levi ben Gerson's theorem
+    (|2^a - 3^b| = 1 ⇒ max < 40) proves n^6 < 10^6 · j^11 for i = 4; and (4) power-sum/Bernoulli
+    bounds plus p_0 = i - 1 divisibility on degenerate zero branches prove n^11 < 33^11 · j^21 for
+    i = 6 and n^15 < 125^15 · j^29 for i = 8. The bound strictly beats n ≤ j^2 for all j > 125^15,
+    while for j ≤ 125^15 the classical quadratic bound (also proved internally as
+    counterexample_lt_sq) gives a smaller threshold.
+  authors:
+    - "Chris Hunt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Hunt"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11B65"
+    - "11A05"
+
+sources:
+  - title: "Global unconditional sub-quadratic counterexample bound n^15 < 125^15 j^29 for Erdős Problem #699"
+    authors:
+      - "Chris Hunt"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      This formalization is the first presentation of the unconditional global sub-quadratic
+      counterexample exponent 29/15 (125^15 · j^29 ≤ n^15) valid across all 1 ≤ i < j ≤ n / 2
+      without any lower threshold on i or j, obtained by resolving the three critical Kummer-bound
+      bottleneck indices i ∈ {4, 6, 8} alongside 30-wheel prime counting outside {4, 6, 8}.
+      A December 26, 2026 search of erdosproblems.com/699 (and its forum and proof-claims pages),
+      the Palomar Registry, and public GitHub formalizations of Erdős #699 found no prior
+      unconditional global sub-quadratic bound beating n ≤ j^2 across all i; wider unpublished or
+      non-indexed literature priority is unknown.
+    author_endorsement: "participated"
+  - title: "Some number theoretic problems on binomial coefficients"
+    authors:
+      - "Paul Erdős"
+      - "George Szekeres"
+    type: "paper"
+    location: "Austral. Math. Soc. Gaz. 5 (1978), 97–99"
+    relationship: "background"
+    note: >-
+      Origin of Erdős Problem #699 and the lower bound gcd(C(n, i), C(n, j)) ≥ C(n, i) / C(j, i),
+      which together with Kummer's prime-power bound yields the classical quadratic threshold
+      n ≤ j^2 (re-proved as an internal lemma counterexample_lt_sq).
+  - title: "Unsolved Problems in Number Theory"
+    authors:
+      - "Richard K. Guy"
+    type: "book"
+    location: "3rd ed., Springer (2004), Problem B31"
+    relationship: "background"
+    note: "Standard problem-book reference for Erdős Problem #699."
+  - title: "Erdős Problem #699 and discussion thread"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web discussion"
+    id: "https://www.erdosproblems.com/699"
+    location: "Problem #699, forum thread, and proof claims (accessed 2026-12-26)"
+    relationship: "background"
+    note: >-
+      Catalogues Erdős Problem #699, the accepted partial proof for j ≤ 3i/2 or n = 2j (Price),
+      and forum discussion noting the Kummer exponent i / (i - π(i - 1)) which equals 2 at
+      i ∈ {4, 6, 8}.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/699.lean"
+    relationship: "builds-on"
+    note: >-
+      The compared declaration Erdos699.erdos_699.variants.of_pow_29_le is Erdos699.erdos_699
+      from google-deepmind/formal-conjectures with the single extra hypothesis
+      125 ^ 15 * j ^ 29 ≤ n ^ 15, directly paralleling Erdos699.erdos_699.variants.of_sq_lt.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-27-000020&version=1"
+    relationship: "other"
+    note: >-
+      Formalizes the classical quadratic bound Erdos699.erdos_699.variants.of_sq_lt (j^2 < n).
+      The present formalization strictly lowers the global counterexample exponent from 2 to
+      29/15 = 1.9333… across all 1 ≤ i < j ≤ n / 2 unconditionally (beating j^2 < n for all
+      j > 125^15, while j^2 < n has a smaller threshold for j ≤ 125^15).
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000063&version=1"
+    relationship: "other"
+    note: >-
+      Formalizes j^2 < n globally together with sub-power bounds requiring lower thresholds on i
+      (i ≥ 256, i ≥ 2^(6b), or i ≥ I_0(ε)) plus boundary, Farey, linear-ratio, and i = 3 regimes.
+      The present formalization removes all lower thresholds on i to achieve a uniform sub-quadratic
+      exponent across every 1 ≤ i < j ≤ n / 2 by resolving the critical bottleneck i ∈ {4, 6, 8}.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000053&version=2"
+    relationship: "other"
+    note: >-
+      Formalizes uniform prime-divisor criteria, index-3 and index-4 covered families, and upstream
+      reductions for Erdős #699; does not prove a global sub-quadratic counterexample exponent.
+
+status:
+  scope: >-
+    The compared theorem Erdos699.erdos_699.variants.of_pow_29_le is proved in full in pure
+    Lean 4.36.0 + Mathlib with zero sorry, zero native_decide, zero custom axioms, and no external
+    analytic or computational assumptions. The full Erdős Problem #699 conjecture remains open.
+    Because the i = 8 branch carries the explicit constant 125^15, the inequality
+    125^15 · j^29 ≤ n^15 improves on the classical j^2 < n threshold for all j > 125^15 (while
+    for j ≤ 125^15 the classical bound j^2 < n, also proved internally as counterexample_lt_sq,
+    is smaller).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos699.erdos_699.variants.of_pow_29_le"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google Antigravity)"
+      framework: "Interactive agent-assisted mathematical exploration and Lean 4 formalization workflow"
+      tool_setup: >-
+        AI-assisted research and formalization directed by Chris Hunt: the agent helped discover
+        the smooth-part allocation / shift-gap master congruence proof for i ∈ {4, 6, 8}, authored
+        the Lean 4.36.0 proof modules, and iteratively compiled and audited them against Mathlib
+        v4.36.0 with zero warnings and locked-statement axiom checks.
+      cost:
+        wall_time: "approximately one day of interactive exploration and formalization (Dec 2026)"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac (local Lean 4.36.0 + Mathlib builds)"
+      prompting_notes: >-
+        Modular 5-stage backward-structured proof (L1 outside {4,6,8}, L2 smooth-part allocation &
+        shift-gap factorization, L3 master congruence & quadratic parameterization, L4 exact i = 4
+        closure via Levi ben Gerson, L5 uniform i = 6 and i = 8 closure via p_0 = i - 1 valuation),
+        assembled into standalone Erdos699Track1.lean and checked directly by Lean's kernel.
+  spend_usd: "subscription-based"
+  notes: >-
+    Chris Hunt conceived the project, directed the research strategy and verification requirements,
+    and takes human responsibility for the submission. All Lean 4 proof terms were generated with
+    AI assistance and checked mechanically by the Lean 4.36.0 kernel.
+
+fidelity:
+  divergences: >-
+    None relative to google-deepmind/formal-conjectures: Challenge.lean reproduces Erdos699.erdos_699
+    quantifier-for-quantifier and adds the single extra hypothesis 125 ^ 15 * j ^ 29 ≤ n ^ 15
+    (equivalently, every counterexample satisfies n ^ 15 < 125 ^ 15 * j ^ 29).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Automated Lean 4.36.0 kernel & locked-statement axiom audit (verify_track1.py / AxiomAudit.lean)"
+  notes: >-
+    The formal proof was verified directly by the Lean 4.36.0 kernel with zero errors, zero
+    warnings, zero sorry/native_decide, and only standard axioms [propext, Classical.choice,
+    Quot.sound]. Challenge.lean and Solution.lean were checked for exact definitional type match
+    against FormalConjectures/ErdosProblems/699.lean. No independent human mathematician has
+    peer-reviewed the proof yet.
+
+alignment:
+  namespace: "Erdos699"
+  statements:
+    - source: "Global unconditional sub-quadratic counterexample bound n^15 < 125^15 j^29 for Erdős Problem #699"
+      lean: "Erdos699.erdos_699.variants.of_pow_29_le"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Contrapositive of Erdos699Track1.counterexample_pow_15_lt (n^15 < 125^15 · j^29),
+        proved by combining L1_outside_4_6_8 (n^5 < j^9 for i ∉ {4, 6, 8}), L4_case_i4
+        (n^6 < 10^6 · j^11 for i = 4), L5_case_i6 (n^11 < 33^11 · j^21 for i = 6), and
+        L5_case_i8 (n^15 < 125^15 · j^29 for i = 8).
+
+acknowledgements: >-
+  Mathlib4 (v4.36.0); google-deepmind/formal-conjectures for the upstream formal statement of
+  Erdős Problem #699.
