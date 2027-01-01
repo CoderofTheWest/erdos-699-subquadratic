@@ -13,15 +13,19 @@ project:
     unconditionally, across all 1 ≤ i < j ≤ n / 2 with zero lower thresholds on i or j and no
     unproved analytic inputs, that Erdős Problem #699 holds whenever 125^15 · j^29 ≤ n^15;
     equivalently, every counterexample satisfies n^15 < 125^15 · j^29 (exponent 29/15 = 1.9333… < 2).
-    The proof resolves all four branches purely in Mathlib: (1) 30-wheel prime counting gives
-    n^5 < j^9 for all i ∉ {4, 6, 8} (and n^4 < j^7 for i ∉ {4, 6, 8, 9}); (2) smooth-part
-    allocation (s_S ∣ (i - 1)!) and Kummer shift-gap factorization yield a master congruence and
-    quadratic parameterization; (3) exact discriminant analysis plus Levi ben Gerson's theorem
-    (|2^a - 3^b| = 1 ⇒ max < 40) proves n^6 < 10^6 · j^11 for i = 4; and (4) power-sum/Bernoulli
-    bounds plus p_0 = i - 1 divisibility on degenerate zero branches prove n^11 < 33^11 · j^21 for
-    i = 6 and n^15 < 125^15 · j^29 for i = 8. The bound strictly beats n ≤ j^2 for all j > 125^15,
-    while for j ≤ 125^15 the classical quadratic bound (also proved internally as
-    counterexample_lt_sq) gives a smaller threshold.
+    The proof resolves all four branches purely in Mathlib: (1) prime-counting bounds give
+    n^5 < j^9 for all i ∉ {4, 6, 8} (and n^4 < j^7 for i ∉ {4, 6, 8, 9}), using the 30-wheel
+    argument (wheel30Residues, numPrimesLt_wheel30) for i ≥ 62 and kernel-checked finite
+    prime-table and count checks (primesLt62, prime_lt62_mem, seven_mul_primesLt62_small via
+    decide) for i < 62; (2) smooth-part allocation (s_S ∣ (i - 1)!) and Kummer shift-gap
+    factorization yield a master congruence and quadratic parameterization; (3) exact discriminant
+    analysis plus Levi ben Gerson's theorem (|2^a - 3^b| = 1 ⇒ max < 40) proves n^6 < 10^6 · j^11
+    for i = 4; and (4) power-sum/Bernoulli bounds plus p_0 = i - 1 divisibility on degenerate zero
+    branches prove n^11 < 33^11 · j^21 for i = 6 and n^15 < 125^15 · j^29 for i = 8, where in the
+    A_1 = 0 branches (L5_zero_A1) the divisibility argument reduces m = u = 1 to bounded finite
+    checks (b < 11 at i = 6 and b < 18 at i = 8) discharged by Lean's decide. The bound strictly
+    beats n ≤ j^2 for all j > 125^15, while for j ≤ 125^15 the classical quadratic bound (also
+    proved internally as counterexample_lt_sq) gives a smaller threshold.
   authors:
     - "Chris Hunt"
   license: "Apache-2.0"
@@ -42,14 +46,13 @@ sources:
     type: "original-proof"
     relationship: "other"
     note: >-
-      This formalization is the first presentation of the unconditional global sub-quadratic
-      counterexample exponent 29/15 (125^15 · j^29 ≤ n^15) valid across all 1 ≤ i < j ≤ n / 2
-      without any lower threshold on i or j, obtained by resolving the three critical Kummer-bound
-      bottleneck indices i ∈ {4, 6, 8} alongside 30-wheel prime counting outside {4, 6, 8}.
-      A December 26, 2026 search of erdosproblems.com/699 (and its forum and proof-claims pages),
-      the Palomar Registry, and public GitHub formalizations of Erdős #699 found no prior
-      unconditional global sub-quadratic bound beating n ≤ j^2 across all i; wider unpublished or
-      non-indexed literature priority is unknown.
+      Original Lean formalization of the unconditional global sub-quadratic counterexample exponent
+      29/15 (125^15 · j^29 ≤ n^15) valid across all 1 ≤ i < j ≤ n / 2 without any lower threshold
+      on i or j, obtained by resolving the three critical Kummer-bound bottleneck indices
+      i ∈ {4, 6, 8} alongside prime-counting bounds outside {4, 6, 8}. A December 26, 2026 search
+      of erdosproblems.com/699 (and its forum and proof-claims pages), the Palomar Registry, and
+      public GitHub formalizations of Erdős #699 found no earlier uniform sub-quadratic bound
+      beating n ≤ j^2 across all i; broader literature priority remains open.
     author_endorsement: "participated"
   - title: "Some number theoretic problems on binomial coefficients"
     authors:
@@ -149,10 +152,13 @@ automation:
         spend_usd: "subscription-based"
         hardware: "Apple Silicon Mac (local Lean 4.36.0 + Mathlib builds)"
       prompting_notes: >-
-        Modular 5-stage backward-structured proof (L1 outside {4,6,8}, L2 smooth-part allocation &
-        shift-gap factorization, L3 master congruence & quadratic parameterization, L4 exact i = 4
-        closure via Levi ben Gerson, L5 uniform i = 6 and i = 8 closure via p_0 = i - 1 valuation),
-        assembled into standalone Erdos699Track1.lean and checked directly by Lean's kernel.
+        Modular 5-stage backward-structured proof (L1 outside {4,6,8} combining 30-wheel counting
+        for i ≥ 62 with kernel-checked finite prime-table and count checks for i < 62; L2
+        smooth-part allocation & shift-gap factorization; L3 master congruence & quadratic
+        parameterization; L4 exact i = 4 closure via Levi ben Gerson; L5 uniform i = 6 and i = 8
+        closure via p_0 = i - 1 valuation, including bounded decide checks for m = u = 1 in the
+        A_1 = 0 branches), assembled into standalone Erdos699Track1.lean and checked directly by
+        Lean's kernel.
   spend_usd: "subscription-based"
   notes: >-
     Chris Hunt conceived the project, directed the research strategy and verification requirements,
@@ -166,15 +172,13 @@ fidelity:
     (equivalently, every counterexample satisfies n ^ 15 < 125 ^ 15 * j ^ 29).
 
 review:
-  status: "agent-reviewed"
-  reviewers:
-    - "Automated Lean 4.36.0 kernel & locked-statement axiom audit (verify_track1.py / AxiomAudit.lean)"
+  status: "author-verified"
   notes: >-
-    The formal proof was verified directly by the Lean 4.36.0 kernel with zero errors, zero
+    Author-run mechanical verification only (no separate independent human or agent review yet):
+    the formal proof was verified directly by the Lean 4.36.0 kernel with zero errors, zero
     warnings, zero sorry/native_decide, and only standard axioms [propext, Classical.choice,
-    Quot.sound]. Challenge.lean and Solution.lean were checked for exact definitional type match
-    against FormalConjectures/ErdosProblems/699.lean. No independent human mathematician has
-    peer-reviewed the proof yet.
+    Quot.sound] (AxiomAudit.lean), and Challenge.lean / Solution.lean were checked for exact
+    definitional type match against FormalConjectures/ErdosProblems/699.lean.
 
 alignment:
   namespace: "Erdos699"
